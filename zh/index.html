@@ -1,0 +1,601 @@
+<!doctype html>
+<!-- Chinese translation of ../index.html. When you change either page, update the other too. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Xuran Cai — 计算机科学博士生</title>
+  <meta name="description" content="Xuran Cai，牛津大学–马克斯·普朗克研究所联合博士项目计算机科学博士生，预计2028年毕业，欢迎中国内地及港澳地区的教职机会。研究方向：编译优化、控制流图分解、程序分析与验证。简历与论文。" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="alternate" hreflang="en" href="https://louiscaixuran.github.io/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://louiscaixuran.github.io/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://louiscaixuran.github.io/" />
+
+  <!-- Tailwind Play CDN for quick styling (no build required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              700: '#3730a3'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Small utility to constrain reading width for long paragraphs */
+    .prose-max { max-width: 70ch; }
+
+    /* Publication badges: research-area tag and venue ranks */
+    .tag, .rank {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 500;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tag { padding: 0.125rem 0.625rem; border-radius: 9999px; flex-shrink: 0; }
+    .tag-opt { background: #ecfdf5; color: #047857; box-shadow: inset 0 0 0 1px #a7f3d0; }
+    .tag-ver { background: #f5f3ff; color: #6d28d9; box-shadow: inset 0 0 0 1px #ddd6fe; }
+    /* Publication cards that open an abstract dialog */
+    .pub-card { cursor: pointer; transition: box-shadow 0.15s ease; }
+    .pub-card:hover { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10); }
+    .pub-more { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8125rem; font-weight: 500; color: #3730a3; }
+    .pub-more::after { content: "→"; }
+    .pub-more:hover { text-decoration: underline; }
+    #abstract-dialog { border: 0; padding: 0; border-radius: 0.75rem; width: min(42rem, calc(100% - 2rem)); max-height: 85vh; color: #0f172a; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); }
+    #abstract-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; line-height: 1.25rem; color: #475569; }
+    .status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--dot); flex-shrink: 0; }
+    .status-review { --dot: #f59e0b; }
+    .status-ongoing { --dot: #94a3b8; }
+
+    /* Venue ranks: CORE and CCF are separate scales, each with its own hue.
+       Within a scale, a darker fill and more meter bars mean a higher tier.
+       CORE (blue, 4 bars): A* > A > B > C.  CCF (orange, 3 bars): A > B > C. */
+    .rank {
+      gap: 0.3rem;
+      padding: 0.0625rem 0.45rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+      color: #0f172a;
+      --on: #0f172a;
+      --off: rgba(15, 23, 42, 0.28);
+      --b1: var(--off); --b2: var(--off); --b3: var(--off); --b4: var(--off);
+    }
+    .rank::before { content: ""; flex-shrink: 0; height: 9px; }
+    .core::before {
+      width: 11px;
+      background:
+        linear-gradient(var(--b1), var(--b1)) 0 100% / 2px 3px no-repeat,
+        linear-gradient(var(--b2), var(--b2)) 3px 100% / 2px 5px no-repeat,
+        linear-gradient(var(--b3), var(--b3)) 6px 100% / 2px 7px no-repeat,
+        linear-gradient(var(--b4), var(--b4)) 9px 100% / 2px 9px no-repeat;
+    }
+    .ccf::before {
+      width: 8px;
+      background:
+        linear-gradient(var(--b1), var(--b1)) 0 100% / 2px 3px no-repeat,
+        linear-gradient(var(--b2), var(--b2)) 3px 100% / 2px 6px no-repeat,
+        linear-gradient(var(--b3), var(--b3)) 6px 100% / 2px 9px no-repeat;
+    }
+    .core-astar, .core-a, .ccf-a { color: #fff; --on: #fff; --off: rgba(255, 255, 255, 0.35); }
+    .core-astar { background: #0d366b; --b1: var(--on); --b2: var(--on); --b3: var(--on); --b4: var(--on); }
+    .core-a     { background: #1c5cab; --b1: var(--on); --b2: var(--on); --b3: var(--on); }
+    .core-b     { background: #3987e5; --b1: var(--on); --b2: var(--on); }
+    .core-c     { background: #86b6ef; --b1: var(--on); }
+    .ccf-a      { background: #9f3600; --b1: var(--on); --b2: var(--on); --b3: var(--on); }
+    .ccf-b      { background: #e05e29; --b1: var(--on); --b2: var(--on); }
+    .ccf-c      { background: #fb9069; --b1: var(--on); }
+    .thesis { background: #f1f5f9; color: #334155; box-shadow: inset 0 0 0 1px #cbd5e1; }
+    .thesis::before { display: none; }
+    .rank + .rank { margin-left: 0.25rem; }
+    .rank-legend .rank { margin-left: 0; }
+    /* Language switch in the header: the current language is highlighted */
+    .lang-switch { display: inline-flex; border: 1px solid #e2e8f0; border-radius: 0.375rem; overflow: hidden; font-size: 0.875rem; line-height: 1.25rem; }
+    .lang-switch a { padding: 0.5rem 0.625rem; color: #475569; }
+    .lang-switch a + a { border-left: 1px solid #e2e8f0; }
+    .lang-switch a:hover { background: #f8fafc; color: #0f172a; }
+    .lang-switch a[aria-current="page"] { background: #eef2ff; color: #3730a3; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased leading-relaxed">
+
+  <a class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-white focus:px-3 focus:py-2 focus:rounded" href="#main">跳到正文</a>
+
+  <header class="bg-white border-b sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div>
+        <a href="#" class="flex items-center gap-3">
+          <svg width="40" height="40" viewBox="0 0 24 24" class="rounded-full bg-brand-50 p-1.5">
+            <path fill="#4f46e5" d="M12 2L2 7v10l10 5 10-5V7z"></path>
+          </svg>
+          <div>
+            <h1 class="text-lg font-semibold leading-tight">Xuran Cai</h1>
+            <p class="text-xs text-slate-500">牛津 · 凯泽斯劳滕</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex gap-4 text-sm text-slate-600">
+        <a href="#about" class="hover:underline">教育背景</a>
+        <a href="#research" class="hover:underline">研究</a>
+        <a href="#ongoing" class="hover:underline">在研项目</a>
+        <a href="#publications" class="hover:underline">论文</a>
+        <a href="#teaching" class="hover:underline">教学</a>
+        <a href="#experience" class="hover:underline">经历</a>
+        <a href="#contact" class="hover:underline">联系方式</a>
+      </nav>
+
+      <div class="ml-4 flex items-center gap-3">
+        <nav class="lang-switch" aria-label="Language / 语言">
+          <a href="../" lang="en" hreflang="en">EN</a>
+          <a href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+        </nav>
+        <a href="../RenderCV_EngineeringResumes_Theme.pdf" download aria-label="下载简历（英文 PDF）" class="inline-flex items-center gap-2 bg-brand-500 text-white text-sm px-3 py-2 rounded-md shadow-sm hover:bg-brand-700">
+          <!-- Download icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M12 3v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hidden sm:inline">下载简历</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-5xl mx-auto px-6 py-12">
+    <!-- HERO -->
+    <section class="grid md:grid-cols-2 gap-8 items-center mb-12">
+      <div>
+        <p class="text-sm text-slate-500">你好，我是</p>
+        <h2 class="text-4xl font-extrabold leading-tight text-slate-900">Xuran Cai</h2>
+        <p class="mt-4 text-slate-700 prose-max">
+          牛津大学–马克斯·普朗克研究所联合博士项目计算机科学博士生（2025年至今）。在牛津大学，我是<a class="text-brand-700 underline" href="https://www.ox.ac.uk/">牛津大学</a><a class="text-brand-700 underline" href="https://www.hertford.ox.ac.uk/">赫特福德学院</a>的成员，导师为 <a class="text-brand-700 underline" href="https://amir.goharshady.com/">Amir Goharshady 教授</a>；在马克斯·普朗克研究所，我在<a class="text-brand-700 underline" href="https://www.mpi-sws.org/">马克斯·普朗克软件系统研究所（MPI-SWS）</a>从事研究，导师为 <a class="text-brand-700 underline" href="https://people.mpi-sws.org/~rupak/">Rupak Majumdar 教授</a>。我的研究聚焦于图论在计算机科学中的应用，以及更广泛的理论计算机科学中的优化与验证问题。
+        </p>
+
+        <div class="mt-5 prose-max rounded-lg border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-slate-700">
+          <p><strong class="text-slate-900">预计2028年博士毕业。</strong>欢迎中国内地及港澳地区的高校和科研机构联系洽谈教职机会，请<a class="text-brand-700 underline" href="#contact">与我联系</a>。</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="mailto:louiscaixuran@outlook.com" class="inline-flex items-center gap-2 border border-slate-200 px-3 py-2 rounded-md text-sm hover:bg-slate-50">
+            邮件
+          </a>
+          <a href="../RenderCV_EngineeringResumes_Theme.pdf" download class="inline-flex items-center gap-2 bg-slate-900 text-white px-3 py-2 rounded-md text-sm shadow-sm hover:opacity-95">
+            下载简历（英文 PDF）
+          </a>
+          <a href="#publications" class="inline-flex items-center gap-2 px-3 py-2 rounded-md text-sm border border-slate-200 hover:bg-slate-50">
+            论文
+          </a>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-500">当前：牛津–马普联合博士项目（计算机科学），2025年至今，预计2028年毕业</p>
+      </div>
+
+      <div class="flex items-center justify-center py-12 md:py-0">
+        <!-- Placeholder circular photo. The photo is taller than this circle and overflows it by 48px top and bottom; py-12 keeps it clear of the text above on narrow screens. -->
+        <div class="w-48 h-48 rounded-full bg-gradient-to-br from-brand-50 to-white flex items-center justify-center shadow-lg">
+          <span class="text-brand-700 font-medium"><img src="../xuran.jpg" alt="Xuran Cai 的照片"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / EDUCATION -->
+    <section id="about" class="mb-10">
+      <h3 class="text-xl font-semibold mb-4">教育背景</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <img src="../images/logos/oxford.svg" alt="牛津大学校徽" class="h-12 w-auto object-contain">
+            <img src="../images/logos/max-planck.svg" alt="马克斯·普朗克学会标志" class="h-8 w-auto object-contain">
+          </div>
+          <h4 class="font-medium"><a class="text-brand-700 underline" href="https://www.ox.ac.uk/">牛津大学</a>与<a class="text-brand-700 underline" href="https://www.mpi-sws.org/">马克斯·普朗克研究所</a>联合博士项目</h4>
+          <p class="text-sm text-slate-500">计算机科学博士 — 2025年9月至今（预计2028年毕业）</p>
+          <p class="mt-2 text-sm text-slate-700">导师：Amir Goharshady 教授、Rupak Majumdar 教授</p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <img src="../images/logos/hkust.svg" alt="香港科技大学校徽" class="h-12 w-auto object-contain">
+          </div>
+          <h4 class="font-medium"><a class="text-brand-700 underline" href="https://hkust.edu.hk/">香港科技大学</a></h4>
+          <p class="text-sm text-slate-500">计算机科学与工程哲学硕士（MPhil） — 2023–2025</p>
+          <p class="mt-2 text-sm text-slate-700">导师：Amir Goharshady 教授、Jiasi Shen 教授</p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center gap-3">
+            <img src="../images/logos/uw-madison.svg" alt="威斯康星大学麦迪逊分校校徽" class="h-12 w-auto object-contain">
+          </div>
+          <h4 class="font-medium"><a class="text-brand-700 underline" href="https://www.wisc.edu/">威斯康星大学麦迪逊分校</a></h4>
+          <p class="text-sm text-slate-500">计算机科学与数学双专业理学学士 — 2019–2023</p>
+          <p class="mt-2 text-sm text-slate-700">GPA：3.86/4.0，荣誉毕业（Graduated with Distinction）</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="mb-10">
+      <h3 class="text-xl font-semibold mb-4">研究</h3>
+      <div class="bg-white p-6 rounded-xl shadow-sm">
+        <p class="prose-max text-slate-700">
+          我的研究聚焦于图论在计算机科学中的应用，以及更广泛的理论计算机科学中的优化与验证问题。我的经费来自牛津大学奖学金和马克斯·普朗克软件系统研究所（MPI-SWS）的研究员薪酬。以下列出部分论文与手稿；完整列表请见我的<a class="text-brand-700 underline" href="../RenderCV_EngineeringResumes_Theme.pdf">简历</a>或 <a class="text-brand-700 underline" href="https://scholar.google.com/citations?user=kPTz9GcAAAAJ">Google Scholar 主页</a>。
+        </p>
+      </div>
+    </section>
+
+    <!-- ONGOING RESEARCH -->
+    <section id="ongoing" class="mb-10">
+      <h3 class="text-xl font-semibold mb-4">在研项目</h3>
+      <div class="grid md:grid-cols-2 gap-4">
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+            <h4 class="font-medium">Solving MDPs with an Error Budget</h4>
+            <span class="tag tag-ver">验证</span>
+          </div>
+          <p class="mt-1"><span class="status status-review">TACAS'27 审稿中</span></p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+            <h4 class="font-medium">Hub-Certificate Proofs for ARX-32 Impossible Differentials</h4>
+            <span class="tag tag-ver">验证</span>
+          </div>
+          <p class="mt-1"><span class="status status-ongoing">进行中</span></p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+            <h4 class="font-medium">SPL-Decompositions for Profile Inference</h4>
+            <span class="tag tag-opt">优化</span>
+          </div>
+          <p class="mt-1"><span class="status status-ongoing">进行中</span></p>
+        </article>
+
+        <article class="bg-white p-5 rounded-xl shadow-sm">
+          <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+            <h4 class="font-medium">Local Certificates for Shared-Resource Admission Controllers</h4>
+            <span class="tag tag-ver">验证</span>
+          </div>
+          <p class="mt-1"><span class="status status-ongoing">进行中</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+   <section id="publications" class="mb-10">
+  <h3 class="text-xl font-semibold mb-2">代表性论文与手稿</h3>
+  <p class="mb-3 text-sm text-slate-500">论文题目、作者与摘要保留英文原文。</p>
+
+  <!-- Legend for venue rank badges: CORE and CCF are independent scales -->
+  <div class="rank-legend mb-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
+    <span>会议/期刊等级（高 → 低）：</span>
+    <span class="inline-flex items-center gap-1.5">
+      <span class="w-9 font-semibold text-slate-600">CORE</span>
+      <span class="rank core core-astar">A*</span>
+      <span class="rank core core-a">A</span>
+      <span class="rank core core-b">B</span>
+      <span class="rank core core-c">C</span>
+    </span>
+    <span class="inline-flex items-center gap-1.5">
+      <span class="w-9 font-semibold text-slate-600">CCF</span>
+      <span class="rank ccf ccf-a">A</span>
+      <span class="rank ccf ccf-b">B</span>
+      <span class="rank ccf ccf-c">C</span>
+    </span>
+  </div>
+
+  <!-- All publications, newest first -->
+  <div class="space-y-4">
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/MARBLE26.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Extending Programmable Blockchain Protocols to Enable and Incentivize Parallel Execution of Smart Contracts
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">2026年9月 — MARBLE'26</p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：T. Barakbayeva, X. Cai, Z. Cai, A.K. Goharshady
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>Modern nodes on blockchain networks are typically deployed on multi-core hardware. However, in current blockchain consensus protocols, such as those of Cardano and Ethereum, the nodes have to process the transactions in each block in a sequential manner according to the order specified by the producer, leaving their parallel computational resources underutilized. The main challenge in parallel execution comes from transaction dependencies, e.g. different functions reading from and writing to the same location in a contract’s storage. This makes safe concurrent execution difficult. A node that wishes to use concurrency currently has to pay the overhead of finding a suitable concurrent schedule. More importantly, since these protocols do not assume parallel execution, the amount of computation performed in each block has to be limited by the sequential computational power of the weakest nodes. Thus, any benefit obtained from parallelization does not translate to shorter block times or higher throughput.</p>
+        <p>In this work, we solve these problems by presenting two novel parallel blockchain protocols that extend the standard eUTXO and account-based models and provide native support for parallelization. In our protocols, the burden of finding an efficient concurrent schedule is shifted to the producers, who typically have much more computational power than the nodes. Moreover, the producers are incentivized to effectively utilize parallelization and minimize the total runtime (makespan). As a result, the computational limits in each block and the times between any two consecutive blocks can be set according to the <em>parallel</em> (rather than sequential) computational power of our nodes, leading to significant improvements in throughput. The full version of the paper is available at HAL hal-05724231.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/CAV26.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Polynomial Invariant Generation for Floating Point Programs
+        </h4>
+        <span class="tag tag-ver">验证</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2026年7月 — CAV'26
+        <span class="whitespace-nowrap"><span class="rank core core-astar" title="CORE A*（CORE 等级：A* &gt; A &gt; B &gt; C）">CORE A*</span><span class="rank ccf ccf-a" title="CCF-A（CCF 等级：A &gt; B &gt; C）">CCF-A</span></span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai, L. Chen, H. Fu
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>In numeric-intensive computations, it is well known that the execution of floating-point programs is imprecise as floating-point arithmetic incurs round-off errors. Although round-off errors are small for a single floating-point operation, the aggregation of such errors may be dramatic and cause catastrophic program failures. Therefore, to ensure the correctness of floating-point programs, round-off error needs to be carefully taken into account. In this work, we consider polynomial invariant generation for floating-point programs, aiming at generating tight invariants under the perturbation of round-off errors. Our contribution is a novel framework for applying polynomial constraint solving to address the invariant generation problem, which is also the first polynomial constraint solving based approach that handles floating-point errors to our best knowledge. In our framework, we propose a novel combination of round-off error analysis and polynomial constraint solving, aiming to circumvent the cost of handling a large number of error variables in the floating-point model. Experimental results over a variety of challenging benchmarks show that our framework outperforms SOTA approaches in both time efficiency and the precision of generated invariants.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/JSA26.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Series-Parallel-Loop Decompositions of Control-flow Graphs
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2026年2月 — JSA'26
+        <span class="rank ccf ccf-b" title="CCF-B（CCF 等级：A &gt; B &gt; C）">CCF-B</span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai, A.K. Goharshady, S. Hitarth, C.K. Lam
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>Control-flow graphs (CFGs) of structured programs are well known to exhibit strong sparsity properties. Traditionally, this sparsity has been modeled using graph parameters such as treewidth and pathwidth, enabling the development of faster parameterized algorithms for tasks in compiler optimization, model checking, and program analysis. However, these parameters only approximate the structural constraints of CFGs: although every structured CFG has treewidth at most 7, many graphs with treewidth at most 7 cannot arise as CFGs. As a result, existing parameterized techniques are optimized for a substantially broader class of graphs than those encountered in practice.</p>
+        <p>In this work, we introduce a new grammar-based decomposition framework that characterizes <em>exactly</em> the class of control-flow graphs generated by structured programs. Our decomposition is intuitive, mirrors the syntactic structure of programs, and remains fully compatible with the dynamic-programming paradigm of treewidth-based methods. Using this framework, we design improved algorithms for two classical compiler optimization problems: <em>Register Allocation</em> and <em>Lifetime-Optimal Speculative Partial Redundancy Elimination (LOSPRE)</em>. Extensive experimental evaluation demonstrates significant performance improvements over previous state-of-the-art approaches, highlighting the benefits of using decompositions tailored specifically to CFGs.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/SETTA25.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Efficient Algorithms for Partial Constraint Satisfaction Problems over Control-flow Graphs
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2025年12月 — SETTA'25
+        <span class="rank ccf ccf-c" title="CCF-C（CCF 等级：A &gt; B &gt; C）">CCF-C</span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai, A.K. Goharshady
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>In this work, we focus on the Partial Constraint Satisfaction Problem (PCSP) over control-flow graphs (CFGs) of programs. PCSP serves as a generalization of the well-known Constraint Satisfaction Problem (CSP). In the CSP framework, we define a set of variables, a set of constraints, and a finite domain <i>D</i> that encompasses all possible values for each variable. The objective is to assign a value to each variable in such a way that all constraints are satisfied. In the graph variant of CSP, an underlying graph is considered and we have one variable corresponding to each vertex of the graph and one or several constraints corresponding to each edge. In PCSPs, we allow for certain constraints to be violated at a specified cost, aiming to find a solution that minimizes the total cost. Numerous classical compiler optimization tasks can be framed as PCSPs over control-flow graphs. Examples include Register Allocation, Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE), and Optimal Placement of Bank Selection Instructions. On the other hand, it is well-known that control-flow graphs of structured programs are sparse and decomposable in a variety of ways. In this work, we rely on the Series-Parallel-Loop (SPL) decompositions as introduced by [7]. Our main contribution is a general algorithm for PCSPs over SPL graphs with a time complexity of <i>O</i>(|<i>G</i>| · |<i>D</i>|<sup>6</sup>), where |<i>G</i>| represents the size of the control-flow graph. Note that for any fixed domain <i>D</i>, this yields a linear-time solution. Our algorithm can be seen as a generalization and unification of previous SPL-based approaches for register allocation and LOSPRE. In addition, we provide experimental results over another classical PCSP task, i.e. Optimal Bank Selection, achieving runtimes four times better than the previous state of the art.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/MPhil-Thesis.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Enhancing Compiler Optimization Efficiency through Grammatical Decompositions of Control-Flow Graphs
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2025年7月 — 香港科技大学哲学硕士学位论文
+        <span class="rank thesis">学位论文</span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>Compiler optimizations, including register allocation and Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE), present inherent complexities that are often addressed through tree decomposition algorithms. However, these approaches often neglect important sparsity aspects of Control Flow Graphs (CFGs) and incur significant computational costs during decomposition, leading to inefficiencies in compiler optimization tasks. This thesis introduces the SPL (Series-Parallel-Loop) decomposition, a novel framework that we have developed to provide optimal solutions to these challenges. A significant contribution of this research is the formulation of a general solution for Partial Constraint Satisfaction Problems (PCSPs) within graph structures, which is subsequently applied to three specific optimization problems. First, the SPL decomposition improves register allocation by accurately modeling the interference graph of variables, facilitating efficient and optimal register assignments that yield marked performance enhancements across various benchmarks. Second, the general solution for PCSPs is leveraged to optimize LOSPRE, enabling effective identification and elimination of redundancies in program execution. Finally, this thesis addresses the placement of bank selection instructions, focusing on optimizing the allocation of instructions that dictate memory bank access during program execution to enhance data retrieval efficiency and reduce latency. Through extensive experimentation, the proposed algorithms exhibit significant performance improvements over existing methods, achieving optimal solutions for a diverse range of benchmark instances. In conclusion, this work establishes the SPL decomposition as a powerful instrument for tackling complex compiler optimization problems, demonstrating its effectiveness in developing efficient algorithms for register allocation, LOSPRE, and bank selection, thereby contributing to enhanced performance in modern compilers.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/ASPLOS25.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Faster Chaitin-like Register Allocation via Grammatical Decompositions of CFGs
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2025年3月 — ASPLOS'25
+        <span class="whitespace-nowrap"><span class="rank core core-astar" title="CORE A*（CORE 等级：A* &gt; A &gt; B &gt; C）">CORE A*</span><span class="rank ccf ccf-a" title="CCF-A（CCF 等级：A &gt; B &gt; C）">CCF-A</span></span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai, A.K. Goharshady, S. Hitarth, C.K. Lam
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>It is well-known that control-flow graphs (CFGs) of structured programs are sparse. This sparsity has been previously formalized in terms of graph parameters such as treewidth and pathwidth and used to design faster parameterized algorithms for numerous compiler optimization, model checking and program analysis tasks.</p>
+        <p>In this work, we observe that the known graph sparsity parameters fail to exactly capture the kind of sparsity exhibited by CFGs. For example, while all structured CFGs have a treewidth of at most 7, not every graph with a treewidth of 7 or less is realizable as a CFG. As a result, current parameterized algorithms are solving the underlying graph problems over a more general family of graphs than the CFGs.</p>
+        <p>To address this problem, we design a new but natural concept of graph decomposition based on a grammar that precisely captures the set of graphs that can be realized as CFGs of programs. We show that our notion of decomposition enables the same type of dynamic programming algorithms that are often used in treewidth/pathwidth-based methods. As two concrete applications, using our grammatical decomposition of CFGs, we provide asymptotically more efficient algorithms for two variants of the classical problem of register allocation. Our algorithms are asymptotically faster not only in comparison with the non-parameterized solutions for these problems, but also compared to the state-of-the-art treewidth/pathwidth-based approaches in the literature. For minimum-cost register allocation over a fixed number of registers, we provide an algorithm with a runtime of <i>O</i>(|<i>G</i>| · |𝕍|<sup>5·<i>r</i></sup>) where |<i>G</i>| is the size of the program, 𝕍 is the set of program variables and <i>r</i> is the number of registers. In contrast, the previous treewidth-based algorithm had a runtime of <i>O</i>(|<i>G</i>| · |𝕍|<sup>16·<i>r</i></sup>). For the decision problem of spill-free register allocation, our algorithm’s runtime is <i>O</i>(|<i>G</i>| · <i>r</i><sup>5·<i>r</i>+5</sup>) whereas the previous works had a runtime of <i>O</i>(|<i>G</i>| · <i>r</i><sup>16·<i>r</i></sup>).</p>
+        <p>Finally, we provide extensive experimental results on spill-free register allocation, showcasing the scalability of our approach in comparison to previous state-of-the-art methods. Most notably, our approach can handle real-world instances with up to 20 registers, whereas previous works could only scale to 8. This is a significant improvement since most ubiquitous architectures, such as the x86 family, have 16 registers. For such architectures, our approach is the first-ever <em>exact</em> algorithm that scales up to solve the real-world instances of spill-free register allocation.</p>
+      </template>
+    </article>
+
+    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="../papers/SETTA24.pdf">
+      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
+        <h4 class="font-medium">
+          Faster Lifetime-optimal Speculative Partial Redundancy Elimination for Goto-free Programs
+        </h4>
+        <span class="tag tag-opt">优化</span>
+      </div>
+      <p class="text-sm text-slate-500">
+        2024年11月 — SETTA'24
+        <span class="rank ccf ccf-c" title="CCF-C（CCF 等级：A &gt; B &gt; C）">CCF-C</span>
+      </p>
+      <p class="mt-2 text-sm text-slate-700">
+        作者：X. Cai, A.K. Goharshady
+      </p>
+      <button type="button" class="pub-more mt-3">摘要与 PDF</button>
+      <template class="pub-abstract">
+        <p>Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE) is one of the most classical, ubiquitous and effective techniques used by compilers for redundancy elimination, i.e. avoiding unnecessary recomputations of the same expression. State-of-the-art methods for LOSPRE over structured programs are based on treewidth, i.e. they first compute a tree decomposition of the control-flow graph of the program and then perform dynamic programming on this decomposition. In this work, we consider a different decomposition approach which is called series-parallel-loop (SPL) and was recently introduced in [8]. We present an efficient linear-time LOSPRE algorithm that builds upon SPL decompositions. We then provide extensive experimental results over the Small Device C Compiler (SDCC) benchmarks, demonstrating that our algorithm outperforms the highly-optimized treewidth-based approach of SDCC.</p>
+      </template>
+    </article>
+  </div>
+</section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="mb-10">
+      <h3 class="text-xl font-semibold mb-4">教学与助教</h3>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">并发程序设计</h4>
+          <p class="text-sm text-slate-500">2026–27 学年秋季学期（MT）— 牛津大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Vincent Cheval 教授</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">程序设计语言原理</h4>
+          <p class="text-sm text-slate-500">2026–27 学年秋季学期（MT）— 牛津大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Samuel Staton 教授</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">算法设计与分析</h4>
+          <p class="text-sm text-slate-500">2025–26 学年春季学期（HT）— 牛津大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Sandra Kiefer 教授</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">函数式程序设计</h4>
+          <p class="text-sm text-slate-500">2025–26 学年秋季学期（MT）— 牛津大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Andrzej Murawski 教授</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">计算机科学中的离散数学工具（荣誉班）</h4>
+          <p class="text-sm text-slate-500">2024–25 学年秋季学期 — 香港科技大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Amir Goharshady 教授</p>
+        </div>
+
+         <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">计算机科学中的离散数学工具</h4>
+          <p class="text-sm text-slate-500">2023–24 学年春季学期 — 香港科技大学</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Sunil Arya 教授、Jiasi Shen 教授</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow-sm">
+          <h4 class="font-medium">计算机网络导论</h4>
+          <p class="text-sm text-slate-500">2021–22 学年春季学期 — 威斯康星大学麦迪逊分校</p>
+          <p class="mt-2 text-sm text-slate-700">授课教师：Suman Banerjee 教授</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mb-10">
+      <h3 class="text-xl font-semibold mb-4">经历</h3>
+      <div class="bg-white p-6 rounded-xl shadow-sm">
+        <div class="mt-4">
+          <h4 class="font-medium">学术会议</h4>
+          <ul class="list-disc pl-5 mt-2 text-sm text-slate-700 space-y-1">
+            <li>CAV'26 — 葡萄牙里斯本（2026年7月26–29日），报告人</li>
+            <li>SETTA'25 — 英国牛津（2025年12月1–3日），报告人、本地组织团队成员</li>
+            <li>SETTA'24 — 中国香港（2024年11月26–28日），报告人</li>
+            <li>FM'24 — 意大利米兰（2024年9月9–13日）</li>
+          </ul>
+        </div>
+          <div class="mt-4">
+          <h4 class="font-medium">暑期学校</h4>
+          <ul class="list-disc pl-5 mt-2 text-sm text-slate-700 space-y-1">
+            <li>华为2012实验室暑期学校 — 中国东莞（2026年8月17–21日）</li>
+            <li>离散数学暑期学校 — 捷克布拉格（2024年7月1–5日）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mb-16">
+      <h3 class="text-xl font-semibold mb-4">联系方式</h3>
+      <div class="bg-white p-6 rounded-xl shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="text-sm text-slate-700"><a class="text-brand-700 underline" href="mailto:louiscaixuran@outlook.com">louiscaixuran@outlook.com</a></p>
+          <p class="text-sm text-slate-700"><a class="text-brand-700 underline" href="mailto:xuran.cai@cs.ox.ac.uk">xuran.cai@cs.ox.ac.uk</a></p>
+          <p class="text-sm text-slate-700"><a class="text-brand-700 underline" href="mailto:xurancai@mpi-sws.org">xurancai@mpi-sws.org</a></p>
+          <p class="mt-2 text-sm text-slate-500">联系我时，请务必抄送我的 Outlook 邮箱（louiscaixuran@outlook.com）。</p>
+
+          <p class="mt-2 text-sm text-slate-700">我预计于2028年博士毕业，欢迎中国内地及港澳地区的高校和科研机构就教职机会与我联系。</p>
+
+          <p class="mt-2 text-sm text-slate-500">如需完整简历，请点击页面顶部的<strong>下载简历</strong>按钮（英文版）。</p>
+        </div>
+
+        <div class="flex gap-3">
+          <!-- Minimal social placeholders; replace hrefs with your real profiles -->
+          <a href="https://github.com/LouisCaixuran" class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-sm hover:bg-slate-50">
+            GitHub
+          </a>
+          <a href="https://scholar.google.com/citations?user=kPTz9GcAAAAJ&hl=zh-CN&oi=ao" class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-200 text-sm hover:bg-slate-50">
+            Google Scholar
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Abstract dialog, filled from the clicked publication card -->
+  <dialog id="abstract-dialog" aria-labelledby="abstract-title">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="abstract-title" class="text-lg font-semibold leading-snug"></h3>
+        <button type="button" data-close class="shrink-0 -mr-2 -mt-1 rounded-md px-2 text-2xl leading-none text-slate-400 hover:text-slate-700" aria-label="关闭">&times;</button>
+      </div>
+      <p id="abstract-venue" class="mt-2 text-sm text-slate-500"></p>
+      <p id="abstract-authors" class="mt-1 text-sm text-slate-700"></p>
+      <h4 class="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">摘要（英文原文）</h4>
+      <div id="abstract-body" class="mt-2 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a id="abstract-pdf" href="#" download class="inline-flex items-center gap-2 bg-brand-500 text-white text-sm px-3 py-2 rounded-md shadow-sm hover:bg-brand-700">下载 PDF</a>
+        <button type="button" data-close class="inline-flex items-center px-3 py-2 rounded-md text-sm border border-slate-200 hover:bg-slate-50">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <footer class="bg-white border-t">
+    <div class="max-w-5xl mx-auto px-6 py-6 text-sm text-slate-500 flex items-center justify-between">
+      <div>© <span id="currentYear"></span> Xuran Cai</div>
+    </div>
+  </footer>
+
+  <script>
+    // Fill current year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    // Simple smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Clicking a publication card (or its "Abstract & PDF" button) opens its abstract in a dialog
+    const dialog = document.getElementById('abstract-dialog');
+    function openAbstract(card) {
+      document.getElementById('abstract-title').textContent = card.querySelector('h4').textContent.trim();
+      document.getElementById('abstract-venue').innerHTML = card.querySelector('p.text-slate-500').innerHTML;
+      document.getElementById('abstract-authors').textContent = card.querySelector('p.text-slate-700').textContent.trim();
+      document.getElementById('abstract-body').replaceChildren(card.querySelector('template.pub-abstract').content.cloneNode(true));
+      document.getElementById('abstract-pdf').href = card.dataset.pdf;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    document.querySelectorAll('.pub-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if (!e.target.closest('a')) openAbstract(card);
+      });
+    });
+    dialog.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dialog.close()));
+    // A click on the backdrop lands on the dialog element itself
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  </script>
+</body>
+</html>
