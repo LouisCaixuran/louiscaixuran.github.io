@@ -1,0 +1,571 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Chinese version of the CV. The English source is "main (1).tex": when you
+% change one, update the other. Paper titles, conference and journal names,
+% and author names stay in English in both versions.
+% Build with XeLaTeX, run twice: xelatex cv-zh.tex
+
+% Chinese support (XeLaTeX + ctex, Fandol fonts):
+\usepackage[UTF8, scheme=plain, fontset=fandol]{ctex}
+% Latin text in Charter, as in the English CV:
+\setmainfont{XCharter}[
+    Extension=.otf,
+    UprightFont=*-Roman,
+    BoldFont=*-Bold,
+    ItalicFont=*-Italic,
+    BoldItalicFont=*-BoldItalic
+]
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=1.4 cm, % seperation between body and page edge from the top
+    bottom=1.4 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Xuran Cai 个人简历},
+    pdfauthor={Xuran Cai},
+    pdfcreator={LaTeX with RenderCV},
+    pdflang={zh-CN},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\RequireXeTeX % this file needs XeLaTeX
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont Xuran Cai
+
+        \vspace{5 pt}
+
+        \normalsize
+        \mbox{英国牛津}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{德国凯泽斯劳滕}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:louiscaixuran@outlook.com}{louiscaixuran@outlook.com}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://louiscaixuran.github.io/zh/}{louiscaixuran.github.io/zh}}%
+
+        {\linespread{1}\small\textit{预计2028年博士毕业 \textbullet{} 欢迎中国内地、香港及澳门的学术职位机会}\par}
+
+    \end{header}
+
+    \vspace{5 pt - 0.3 cm}
+\section{研究兴趣}
+
+\begin{onecolentry}
+    我的研究方向总体属于理论计算机科学（TCS），侧重于图论及其算法与结构方面，具体包括：
+    \begin{highlights}
+
+        \item 程序验证与形式化方法
+
+        \item SAT/SMT求解与约束求解技术
+
+        \item 编译优化与程序分析
+
+        \item 理论方法在区块链系统与分布式计算中的应用
+
+    \end{highlights}
+
+\end{onecolentry}
+
+
+    \section{教育背景}
+
+     \begin{twocolentry}{
+            2025.09 -- 2028（预计）\\
+            德国、英国
+        }
+            \textbf{牛津大学–马克斯·普朗克研究所联合博士项目}，哲学博士（PhD）\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item 由牛津大学与马克斯·普朗克软件系统研究所（MPI-SWS）联合开设的博士项目
+                \item 研究方向：图论、程序验证、理论计算机科学
+                \item 导师：Amir Goharshady 教授（牛津大学）、Rupak Majumdar 教授（MPI-SWS）
+            \end{highlights}
+        \end{onecolentry}
+        \vspace{0.2 cm}
+
+    \begin{twocolentry}{
+            2023.09 -- 2025.06\\
+            中国香港
+        }
+            \textbf{香港科技大学}，哲学硕士（MPhil）\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item 学位论文：Enhancing Compiler Optimization Efficiency through Grammatical Decompositions of Control-Flow Graphs
+                \item 导师：Amir Goharshady 教授、Jiasi Shen 教授
+            \end{highlights}
+        \end{onecolentry}
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            2019.09 -- 2023.05\\
+            美国
+        }
+            \textbf{威斯康星大学麦迪逊分校}，理学学士（BS）\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item GPA：3.86/4.0
+                \item 专业：计算机科学与数学双专业
+                \item 荣誉毕业（Graduate with Distinction），并获计算机科学专业荣誉（Major Distinction in CS）
+            \end{highlights}
+        \end{onecolentry}
+
+
+
+    \section{发表论文}
+        \begin{samepage}
+                \vspace{0.2 cm}
+
+                 \begin{twocolentry}{
+                2026.09
+            }
+                \textbf{Extending Programmable Blockchain Protocols to Enable and Incentivize Parallel Execution of Smart Contracts}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+            \mbox{T. Barakbayeva},
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{Z. Cai},
+                \mbox{A.K. Goharshady}
+                \vspace{0.10 cm}
+
+        International Conference on
+Mathematical Research for Blockchain Economy, MARBLE'26
+        \end{onecolentry}
+                                \vspace{0.2 cm}
+
+
+
+             \begin{twocolentry}{
+                2026.07
+            }
+                \textbf{Polynomial Invariant Generation
+for Floating Point Programs}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{L. Chen},
+                \mbox{H. Fu}
+                \vspace{0.10 cm}
+
+        International Conference on Computer Aided Verification, CAV'26
+        \end{onecolentry}
+                                \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+                2026.02
+            }
+                \textbf{Series-Parallel-Loop Decompositions of Control-flow Graphs
+}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{A.K. Goharshady},
+                \mbox{S. Hitarth},
+                \mbox{C.K. Lam}
+                \vspace{0.10 cm}
+
+        Journal of Systems Architecture, JSA'26
+        \end{onecolentry}
+
+ \vspace{0.2 cm}
+             \begin{twocolentry}{
+                2025.12
+            }
+                \textbf{Efficient Algorithms for Partial Constraint Satisfaction Problems over Control-flow Graphs}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{A.K. Goharshady}
+                \vspace{0.10 cm}
+
+International Symposium on Software Engineering: Theories, Tools, and Applications, SETTA'25
+        \end{onecolentry}
+        \vspace{0.2 cm}
+
+         \begin{twocolentry}{
+                2025.07
+            }
+                \textbf{Enhancing Compiler Optimization Efficiency through Grammatical Decompositions of Control-Flow Graphs
+}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}}
+                \vspace{0.10 cm}
+
+        硕士学位论文（香港科技大学）
+        \end{onecolentry}
+        \vspace{0.2 cm}
+            \begin{twocolentry}{
+                2025.03
+            }
+                \textbf{Faster Chaitin-like Register Allocation via Grammatical Decompositions of Control-Flow Graphs}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{A.K. Goharshady},
+                \mbox{S. Hitarth},
+                \mbox{C.K. Lam}
+                \vspace{0.10 cm}
+
+        International Conference on Architectural Support for Programming Languages and Operating Systems, ASPLOS'25
+        \end{onecolentry}
+        \vspace{0.2 cm}
+         \begin{twocolentry}{
+                2024.11
+            }
+                \textbf{Faster Lifetime-optimal Speculative Partial Redundancy Elimination for Goto-free Programs}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+                \mbox{\textbf{\textit{X. Cai}}},
+                \mbox{A.K. Goharshady}
+                \vspace{0.10 cm}
+
+        International Symposium on Software Engineering: Theories, Tools, and Applications, SETTA'24
+        \end{onecolentry}
+        \end{samepage}
+
+    \section{助教经历}
+        \begin{twocolentry}{
+                2026年秋季学期
+            }
+                \textbf{并发程序设计（Concurrent Programming）}
+            \end{twocolentry}
+            \vspace{0.10 cm}
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：牛津大学
+                \item 授课教师：Vincent Cheval 教授
+            \end{highlights}
+        \end{onecolentry}
+
+        \begin{twocolentry}{
+                2026年秋季学期
+            }
+                \textbf{程序设计语言原理（Principles of Programming Languages）}
+            \end{twocolentry}
+            \vspace{0.10 cm}
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：牛津大学
+                \item 授课教师：Samuel Staton 教授
+            \end{highlights}
+        \end{onecolentry}
+
+        \begin{twocolentry}{
+                2026年春季学期
+            }
+                \textbf{算法设计与分析（Design and Analysis of Algorithms）}
+            \end{twocolentry}
+            \vspace{0.10 cm}
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：牛津大学
+                \item 授课教师：Sandra Kiefer 教授
+            \end{highlights}
+        \end{onecolentry}
+
+    \begin{twocolentry}{
+                2025年秋季学期
+            }
+                \textbf{函数式程序设计（Functional Programming）}
+            \end{twocolentry}
+            \vspace{0.10 cm}
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：牛津大学
+                \item 授课教师：Andrzej Murawski 教授
+            \end{highlights}
+        \end{onecolentry}
+
+     \begin{twocolentry}{
+                2024年秋季学期
+            }
+                \textbf{计算机科学离散数学工具（荣誉班）（Honors Discrete Mathematical Tools for Computer Science）}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：香港科技大学
+                \item 授课教师：Amir Goharshady 教授
+            \end{highlights}
+        \end{onecolentry}
+
+        \begin{twocolentry}{
+                2024年春季学期
+            }
+                \textbf{计算机科学离散数学工具（Discrete Mathematical Tools for Computer Science）}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：香港科技大学
+                \item 授课教师：Sunil Arya 教授、Jiasi Shen 教授
+            \end{highlights}
+        \end{onecolentry}
+
+        \begin{twocolentry}{
+                2022年春季学期
+            }
+                \textbf{计算机网络导论（Introduction to Computer Networks）}
+            \end{twocolentry}
+
+            \vspace{0.10 cm}
+
+            \begin{onecolentry}
+            \begin{highlights}
+                \item 学校：威斯康星大学麦迪逊分校
+                \item 授课教师：Suman Banerjee 教授
+            \end{highlights}
+        \end{onecolentry}
+
+    \section {资助与奖学金}
+
+ \begin{twocolentry}{
+            2026.01 -- 至今
+        }
+            \textbf{研究员薪酬 —— 马克斯·普朗克软件系统研究所（MPI-SWS），德国凯泽斯劳滕}\end{twocolentry}
+
+        \vspace{0.10 cm}
+
+
+ \begin{twocolentry}{
+            2025.10 -- 至今
+        }
+            \textbf{院系奖学金 —— 牛津大学，英国牛津}\end{twocolentry}
+
+        \vspace{0.10 cm}
+
+
+    \begin{twocolentry}{
+            2023.09 -- 2025.07
+        }
+            \textbf{研究生奖学金 —— 香港科技大学，中国香港}\end{twocolentry}
+
+        \vspace{0.10 cm}
+
+
+
+    \section{实习经历}
+        \begin{twocolentry}{
+            2021.06 -- 2021.08
+        }
+            \textbf{软件开发暑期实习生}，英特尔（Intel）—— 中国上海\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item 参与设计基于SGX硬件的服务网格（service mesh）架构
+                \item 设计并实现了该系统的原型
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{学术会议与暑期学校}
+        \begin{twocolentry}{
+            2026.08.17 -- 08.21
+        }
+        \textbf{华为2012实验室暑期学校}，中国广东
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+        \begin{twocolentry}{
+            2026.07.26 -- 07.29
+        }
+        \textbf{CAV'26}，葡萄牙里斯本
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+
+     \begin{twocolentry}{
+            2025.12.01 -- 12.03
+        }
+        \textbf{SETTA'25}，英国牛津
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+
+        \begin{twocolentry}{
+            2024.11.26 -- 11.28
+        }
+        \textbf{SETTA'24}，中国香港
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+
+    \begin{twocolentry}{
+            2024.09.09 -- 09.13
+        }
+        \textbf{FM'24}，意大利米兰
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+
+    \begin{twocolentry}{
+            2024.07.01 -- 07.05
+        }
+        \textbf{Summer School on Discrete Mathematics}，捷克布拉格
+        \end{twocolentry}
+
+
+
+\end{document}
