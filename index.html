@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Xuran Cai — Computer Science PhD Student</title>
-  <meta name="description" content="Xuran Cai — Oxford–Max Planck joint PhD student, expected to graduate in 2028 and open to academic positions in mainland China, Hong Kong and Macau. Research: compilers, CFG decompositions, program analysis. CV & publications." />
+  <meta name="description" content="Xuran Cai — Oxford–Max Planck joint PhD student, expected to graduate in 2028 and open to academic positions in mainland China, Hong Kong and Macau. Research: formal methods, programming languages and systems — scalable verification and compiler optimization. CV & publications." />
   <meta name="theme-color" content="#0f172a" />
   <link rel="alternate" hreflang="en" href="https://louiscaixuran.github.io/" />
   <link rel="alternate" hreflang="zh-CN" href="https://louiscaixuran.github.io/zh/" />
@@ -98,8 +98,6 @@
     .ccf-a      { background: #9f3600; --b1: var(--on); --b2: var(--on); --b3: var(--on); }
     .ccf-b      { background: #e05e29; --b1: var(--on); --b2: var(--on); }
     .ccf-c      { background: #fb9069; --b1: var(--on); }
-    .thesis { background: #f1f5f9; color: #334155; box-shadow: inset 0 0 0 1px #cbd5e1; }
-    .thesis::before { display: none; }
     .rank + .rank { margin-left: 0.25rem; }
     .rank-legend .rank { margin-left: 0; }
     /* Language switch in the header: the current language is highlighted */
@@ -162,7 +160,7 @@
           Computer Science PhD student in the Oxford–Max Planck joint PhD program (2025–present).
           On the Oxford side, I am a member of <a class="text-brand-700 underline" href="https://www.hertford.ox.ac.uk/">Hertford College</a> at the <a class="text-brand-700 underline" href="https://www.ox.ac.uk/">University of Oxford</a>, supervised by <a class="text-brand-700 underline" href="https://amir.goharshady.com/">Prof. Amir Goharshady</a>.
           On the Max Planck side, I am at the <a class="text-brand-700 underline" href="https://www.mpi-sws.org/">Max Planck Institute for Software Systems (MPI-SWS)</a>, supervised by <a class="text-brand-700 underline" href="https://people.mpi-sws.org/~rupak/">Prof. Rupak Majumdar</a>.
-          My research focuses on applications of graph theory in computer science and, more broadly, on optimization and verification problems in theoretical computer science.
+          I work on formal methods, programming languages, and systems, with a focus on making automated verification and optimization scale.
         </p>
 
         <div class="mt-5 prose-max rounded-lg border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-slate-700">
@@ -232,7 +230,11 @@
       <h3 class="text-xl font-semibold mb-4">Research</h3>
       <div class="bg-white p-6 rounded-xl shadow-sm">
         <p class="prose-max text-slate-700">
-          My research centers on applications of graph theory in computer science and, more broadly, on optimization and verification problems in theoretical computer science.
+          My research lies at the intersection of formal methods, programming languages, and systems.
+          Broadly, I am interested in developing structure-aware and graph-theoretic techniques to address scalability bottlenecks in automated verification and optimization.
+          My work spans compiler optimization, scalable verification of complex software and distributed systems, and formal security proofs.
+        </p>
+        <p class="mt-3 prose-max text-slate-700">
           I am funded by a scholarship from the University of Oxford and a researcher salary from the Max Planck Institute for Software Systems (MPI-SWS).
           Selected publications and manuscripts are listed below; for a complete record, please see my
           <a class="text-brand-700 underline" href="RenderCV_EngineeringResumes_Theme.pdf">CV</a> or
@@ -312,24 +314,6 @@
       </p>
     </article>
 
-    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/MARBLE26.pdf">
-      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-        <h4 class="font-medium">
-          Extending Programmable Blockchain Protocols to Enable and Incentivize Parallel Execution of Smart Contracts
-        </h4>
-        <span class="tag tag-opt">Optimization</span>
-      </div>
-      <p class="text-sm text-slate-500">Sep 2026 — MARBLE'26</p>
-      <p class="mt-2 text-sm text-slate-700">
-        Authors: T. Barakbayeva, X. Cai, Z. Cai, A.K. Goharshady<sup>*</sup>
-      </p>
-      <button type="button" class="pub-more mt-3">Abstract &amp; PDF</button>
-      <template class="pub-abstract">
-        <p>Modern nodes on blockchain networks are typically deployed on multi-core hardware. However, in current blockchain consensus protocols, such as those of Cardano and Ethereum, the nodes have to process the transactions in each block in a sequential manner according to the order specified by the producer, leaving their parallel computational resources underutilized. The main challenge in parallel execution comes from transaction dependencies, e.g. different functions reading from and writing to the same location in a contract’s storage. This makes safe concurrent execution difficult. A node that wishes to use concurrency currently has to pay the overhead of finding a suitable concurrent schedule. More importantly, since these protocols do not assume parallel execution, the amount of computation performed in each block has to be limited by the sequential computational power of the weakest nodes. Thus, any benefit obtained from parallelization does not translate to shorter block times or higher throughput.</p>
-        <p>In this work, we solve these problems by presenting two novel parallel blockchain protocols that extend the standard eUTXO and account-based models and provide native support for parallelization. In our protocols, the burden of finding an efficient concurrent schedule is shifted to the producers, who typically have much more computational power than the nodes. Moreover, the producers are incentivized to effectively utilize parallelization and minimize the total runtime (makespan). As a result, the computational limits in each block and the times between any two consecutive blocks can be set according to the <em>parallel</em> (rather than sequential) computational power of our nodes, leading to significant improvements in throughput. The full version of the paper is available at HAL hal-05724231.</p>
-      </template>
-    </article>
-
     <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/CAV26.pdf">
       <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
         <h4 class="font-medium">
@@ -371,46 +355,6 @@
       </template>
     </article>
 
-    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/SETTA25.pdf">
-      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-        <h4 class="font-medium">
-          Efficient Algorithms for Partial Constraint Satisfaction Problems over Control-flow Graphs
-        </h4>
-        <span class="tag tag-opt">Optimization</span>
-      </div>
-      <p class="text-sm text-slate-500">
-        Dec 2025 — SETTA'25
-        <span class="rank ccf ccf-c" title="CCF-C (CCF scale: A &gt; B &gt; C)">CCF-C</span>
-      </p>
-      <p class="mt-2 text-sm text-slate-700">
-        Authors: X. Cai, A.K. Goharshady<sup>*</sup>
-      </p>
-      <button type="button" class="pub-more mt-3">Abstract &amp; PDF</button>
-      <template class="pub-abstract">
-        <p>In this work, we focus on the Partial Constraint Satisfaction Problem (PCSP) over control-flow graphs (CFGs) of programs. PCSP serves as a generalization of the well-known Constraint Satisfaction Problem (CSP). In the CSP framework, we define a set of variables, a set of constraints, and a finite domain <i>D</i> that encompasses all possible values for each variable. The objective is to assign a value to each variable in such a way that all constraints are satisfied. In the graph variant of CSP, an underlying graph is considered and we have one variable corresponding to each vertex of the graph and one or several constraints corresponding to each edge. In PCSPs, we allow for certain constraints to be violated at a specified cost, aiming to find a solution that minimizes the total cost. Numerous classical compiler optimization tasks can be framed as PCSPs over control-flow graphs. Examples include Register Allocation, Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE), and Optimal Placement of Bank Selection Instructions. On the other hand, it is well-known that control-flow graphs of structured programs are sparse and decomposable in a variety of ways. In this work, we rely on the Series-Parallel-Loop (SPL) decompositions as introduced by [7]. Our main contribution is a general algorithm for PCSPs over SPL graphs with a time complexity of <i>O</i>(|<i>G</i>| · |<i>D</i>|<sup>6</sup>), where |<i>G</i>| represents the size of the control-flow graph. Note that for any fixed domain <i>D</i>, this yields a linear-time solution. Our algorithm can be seen as a generalization and unification of previous SPL-based approaches for register allocation and LOSPRE. In addition, we provide experimental results over another classical PCSP task, i.e. Optimal Bank Selection, achieving runtimes four times better than the previous state of the art.</p>
-      </template>
-    </article>
-
-    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/MPhil-Thesis.pdf">
-      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-        <h4 class="font-medium">
-          Enhancing Compiler Optimization Efficiency through Grammatical Decompositions of Control-Flow Graphs
-        </h4>
-        <span class="tag tag-opt">Optimization</span>
-      </div>
-      <p class="text-sm text-slate-500">
-        Jul 2025 — MPhil Thesis, HKUST
-        <span class="rank thesis">Thesis</span>
-      </p>
-      <p class="mt-2 text-sm text-slate-700">
-        Author: X. Cai
-      </p>
-      <button type="button" class="pub-more mt-3">Abstract &amp; PDF</button>
-      <template class="pub-abstract">
-        <p>Compiler optimizations, including register allocation and Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE), present inherent complexities that are often addressed through tree decomposition algorithms. However, these approaches often neglect important sparsity aspects of Control Flow Graphs (CFGs) and incur significant computational costs during decomposition, leading to inefficiencies in compiler optimization tasks. This thesis introduces the SPL (Series-Parallel-Loop) decomposition, a novel framework that we have developed to provide optimal solutions to these challenges. A significant contribution of this research is the formulation of a general solution for Partial Constraint Satisfaction Problems (PCSPs) within graph structures, which is subsequently applied to three specific optimization problems. First, the SPL decomposition improves register allocation by accurately modeling the interference graph of variables, facilitating efficient and optimal register assignments that yield marked performance enhancements across various benchmarks. Second, the general solution for PCSPs is leveraged to optimize LOSPRE, enabling effective identification and elimination of redundancies in program execution. Finally, this thesis addresses the placement of bank selection instructions, focusing on optimizing the allocation of instructions that dictate memory bank access during program execution to enhance data retrieval efficiency and reduce latency. Through extensive experimentation, the proposed algorithms exhibit significant performance improvements over existing methods, achieving optimal solutions for a diverse range of benchmark instances. In conclusion, this work establishes the SPL decomposition as a powerful instrument for tackling complex compiler optimization problems, demonstrating its effectiveness in developing efficient algorithms for register allocation, LOSPRE, and bank selection, thereby contributing to enhanced performance in modern compilers.</p>
-      </template>
-    </article>
-
     <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/ASPLOS25.pdf">
       <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
         <h4 class="font-medium">
@@ -434,25 +378,6 @@
       </template>
     </article>
 
-    <article class="bg-white p-5 rounded-xl shadow-sm pub-card" data-pdf="papers/SETTA24.pdf">
-      <div class="flex flex-col-reverse items-start gap-1 sm:flex-row sm:justify-between sm:gap-3">
-        <h4 class="font-medium">
-          Faster Lifetime-optimal Speculative Partial Redundancy Elimination for Goto-free Programs
-        </h4>
-        <span class="tag tag-opt">Optimization</span>
-      </div>
-      <p class="text-sm text-slate-500">
-        Nov 2024 — SETTA'24
-        <span class="rank ccf ccf-c" title="CCF-C (CCF scale: A &gt; B &gt; C)">CCF-C</span>
-      </p>
-      <p class="mt-2 text-sm text-slate-700">
-        Authors: X. Cai, A.K. Goharshady<sup>*</sup>
-      </p>
-      <button type="button" class="pub-more mt-3">Abstract &amp; PDF</button>
-      <template class="pub-abstract">
-        <p>Lifetime-optimal Speculative Partial Redundancy Elimination (LOSPRE) is one of the most classical, ubiquitous and effective techniques used by compilers for redundancy elimination, i.e. avoiding unnecessary recomputations of the same expression. State-of-the-art methods for LOSPRE over structured programs are based on treewidth, i.e. they first compute a tree decomposition of the control-flow graph of the program and then perform dynamic programming on this decomposition. In this work, we consider a different decomposition approach which is called series-parallel-loop (SPL) and was recently introduced in [8]. We present an efficient linear-time LOSPRE algorithm that builds upon SPL decompositions. We then provide extensive experimental results over the Small Device C Compiler (SDCC) benchmarks, demonstrating that our algorithm outperforms the highly-optimized treewidth-based approach of SDCC.</p>
-      </template>
-    </article>
   </div>
 </section>
 
